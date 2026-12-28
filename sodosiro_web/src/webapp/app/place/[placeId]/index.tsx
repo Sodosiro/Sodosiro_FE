@@ -11,6 +11,7 @@ import PlaceInfoSection from "@/components/placeDetail/section/PlaceInfoSection"
 import RecommendSection from "@/components/placeDetail/section/RecommendSection";
 import ReviewSection from "@/components/placeDetail/section/ReviewSection";
 import { usePlaceDetailQuery } from "@/hooks/query/place";
+import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { usePlaceDetailTab } from "@/hooks/usePlaceDetailTab";
 import { NumberToCategory } from "@/util/place/category";
 import { useLocalSearchParams } from "expo-router";
@@ -58,6 +59,8 @@ export default function PlaceDetailScreen() {
     mapY,
     relatedSpots,
   } = placeDetail ?? {};
+
+  useDocumentTitle(title ?? "장소 상세보기");
 
   if (isPending || !placeDetail || isError) {
     return (

@@ -1,9 +1,10 @@
 import { fileURLToPath } from 'node:url'
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 import react, { reactCompilerPreset } from '@vitejs/plugin-react'
 import babel from '@rolldown/plugin-babel'
 import tailwindcss from '@tailwindcss/vite'
 import svgr from 'vite-plugin-svgr'
+import { seoPages } from './seoPages'
 
 const path = (file: string) => fileURLToPath(new URL(file, import.meta.url))
 
@@ -83,6 +84,7 @@ export default defineConfig(({ mode }) => ({
       include: '**/webapp/assets/**/*.svg',
       svgrOptions: { template: iconTemplate },
     }),
+    seoPages(loadEnv(mode, path('.')).VITE_API_BASE_URL),
   ],
   resolve: {
     extensions: webExtensions,

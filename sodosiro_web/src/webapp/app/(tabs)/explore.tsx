@@ -4,6 +4,7 @@ import KakaoMap from "@/components/explore/KakaoMap";
 import MapOverlay from "@/components/explore/overlay/MapOverlay";
 import { useLikePlaceMutation } from "@/hooks/mutation/place";
 import { useSearchPlacesQuery } from "@/hooks/query/place";
+import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { useExploreStore } from "@/stores/useExploreStore";
 import { useLocalSearchParams } from "expo-router";
 import { useEffect, useRef, useState } from "react";
@@ -14,6 +15,7 @@ import WebView from "react-native-webview";
 
 export default function ExploreScreen() {
   const insets = useSafeAreaInsets();
+  useDocumentTitle("강원도 여행 지도");
 
   const [isLoading, setIsLoading] = useState(true);
 

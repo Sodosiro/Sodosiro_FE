@@ -1,4 +1,5 @@
 import { LeftIcon, PencilIcon, XIcon } from "@/assets/svgs";
+import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { Heading1Class } from "@/styles/Typography";
 import { useNavigation } from "expo-router";
 import { useEffect, useRef, useState } from "react";
@@ -29,6 +30,7 @@ export default function Header({
 }: Props) {
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
+  useDocumentTitle(title);
 
   const [isEditing, setIsEditing] = useState(false);
   const [draftTitle, setDraftTitle] = useState(title);

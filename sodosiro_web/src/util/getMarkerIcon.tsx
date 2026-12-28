@@ -21,7 +21,7 @@ const POPULAR_COLOR = "#FF7681";
 const DEFAULT_COLOR = "#C4D96A";
 
 export function getMarkerIcon(
-  category: CategoryType,
+  category: CategoryTypeWithoutAll,
   liked = false,
   isPopular = false,
 ) {
@@ -35,7 +35,7 @@ export function getMarkerIcon(
     restaurant: Restaurant,
     shopping: Shopping,
     accommodation: Accommodation,
-  } satisfies Record<CategoryType, React.ComponentType<{ color: string }>>;
+  } satisfies Record<CategoryTypeWithoutAll, React.ComponentType<{ color: string }>>;
 
   const Icon = IconMap[category];
 
@@ -47,7 +47,7 @@ export function getMarkerIcon(
 }
 
 export function getSelectedMarkerIcon(
-  category: CategoryType,
+  category: CategoryTypeWithoutAll,
   liked = false,
   isPopular = false,
 ) {
@@ -61,7 +61,7 @@ export function getSelectedMarkerIcon(
     restaurant: RestaurantMarker,
     shopping: ShoppingMarker,
     accommodation: AccommodationMarker,
-  } satisfies Record<CategoryType, React.ComponentType<{ color: string }>>;
+  } satisfies Record<CategoryTypeWithoutAll, React.ComponentType<{ color: string }>>;
 
   const Icon = IconMap[category];
 

@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@source not "./webapp";
+@source not "./shims";
 
 @font-face {
   font-family: "gmarket-sans";

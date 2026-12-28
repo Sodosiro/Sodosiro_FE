@@ -1,0 +1,155 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css" source("./");
+
+/* 앱(react-native-css)과 같은 계산: 배수로 해석한다. 예) leading-6 = 1.5 */
+@utility leading-* {
+  line-height: calc(--value(integer) * 0.25);
+}
+
+/* 100vw/100vh 대신 웹앱 화면 크기를 기준으로 한다. */
+@utility w-screen {
+  width: var(--app-width);
+}
+@utility h-screen {
+  height: 100dvh;
+}
+
+@font-face {
+  font-family: "PretendardBold";
+  src: url("/fonts/Pretendard-Bold.otf") format("opentype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "PretendardSemiBold";
+  src: url("/fonts/Pretendard-SemiBold.otf") format("opentype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "PretendardMedium";
+  src: url("/fonts/Pretendard-Medium.otf") format("opentype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "GmarketSansMedium";
+  src: url("/fonts/GmarketSansMedium.otf") format("opentype");
+  font-display: swap;
+}
+
+@theme {
+  /* font */
+  --font-pretendard-bold: "PretendardBold";
+  --font-pretendard-semibold: "PretendardSemiBold";
+  --font-pretendard-medium: "PretendardMedium";
+  --font-gmarket-sans-medium: "GmarketSansMedium";
+
+  /* primary color */
+  --color-primary: #c4d96a;
+  --color-primary-pressed: #a9c92d;
+  --color-primary-dark: #7e9432;
+  --color-primary-light: #f3f8de;
+
+  /* text color */
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #444444;
+  --color-text-muted: #888888;
+
+  /* border color */
+  --color-border: #d9d9d9;
+
+  /* background color */
+  --color-bg: #ffffff;
+  --color-bg-subtle: #f5f5f5;
+  --color-bg-soft: #ededed;
+  --color-bg-muted: #e6e6e6;
+
+  /* button color */
+  --color-btn-secondary-pressed: #3d3d3d;
+  --color-btn-secondary-text: #ffffff;
+  --color-btn-secondary-text-disabled: #888888;
+  --color-btn-tertiary: #f5f5f5;
+  --color-btn-tertiary-pressed: #e2e2e8;
+  --color-btn-disabled: #f4f4f4;
+}
+
+/* react-native-web 기본 스타일보다 우선하도록 @layer 대신 @utility로 정의한다. */
+@utility display {
+  @apply text-[24px] leading-6 font-pretendard-bold;
+}
+@utility heading1 {
+  @apply text-[20px] leading-6 font-pretendard-semibold;
+}
+@utility heading2 {
+  @apply text-[18px] leading-6 font-pretendard-semibold;
+}
+@utility title {
+  @apply text-[16px] leading-6 font-pretendard-semibold;
+}
+@utility title-tight {
+  @apply text-[16px] leading-4 font-pretendard-semibold;
+}
+@utility body1 {
+  @apply text-[16px] leading-6 font-pretendard-medium;
+}
+@utility body2 {
+  @apply text-[14px] leading-5 font-pretendard-semibold;
+}
+@utility body2-tight {
+  @apply text-[14px] leading-4 font-pretendard-semibold;
+}
+@utility body3 {
+  @apply text-[14px] leading-5 font-pretendard-medium;
+}
+@utility body3-review {
+  @apply text-[14px] leading-6 font-pretendard-medium;
+}
+@utility body3-tight {
+  @apply text-[14px] leading-4 font-pretendard-medium;
+}
+
+/* 웹앱 화면 틀 (html.webapp은 WebApp.tsx에서 추가하므로 앱 웹뷰에는 적용되지 않는다) */
+html.webapp {
+  --app-width: min(100vw, var(--app-max-width));
+  /* 앱은 1rem을 14px로 계산한다. */
+  font-size: 14px;
+  background-color: #f5f5f5;
+}
+
+html.webapp body {
+  width: var(--app-width);
+  height: 100dvh;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  background-color: white;
+  /* 모달처럼 position: fixed인 요소도 이 틀 안에 놓이게 한다. */
+  transform: translateZ(0);
+}
+
+html.webapp #root {
+  display: flex;
+  flex-direction: column;
+}
+
+html.webapp :is(input, textarea) {
+  outline: none;
+}
+
+.webapp-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: white;
+}
+
+/* visibility로 숨기면 같은 id의 SVG clipPath를 쓰는 보이는 화면의 아이콘까지 사라진다. */
+.webapp-layer[data-hidden="true"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 앱처럼 스크롤바를 표시하지 않는다. */
+html.webapp * {
+  scrollbar-width: none;
+}

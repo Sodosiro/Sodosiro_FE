@@ -6,7 +6,7 @@ export const CategoryToNumber = {
   nature: 5,
   activity: 6,
   accommodation: 7,
-} satisfies Record<CategoryType, number>;
+} satisfies Record<CategoryTypeWithoutAll, number>;
 
 export const NumberToCategory = {
   1: "restaurant",
@@ -16,4 +16,4 @@ export const NumberToCategory = {
   5: "nature",
   6: "activity",
   7: "accommodation",
-} satisfies Record<number, CategoryType>;
+} satisfies Record<number, CategoryTypeWithoutAll>;

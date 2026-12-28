@@ -1,22 +1,32 @@
+import { lazy, Suspense } from "react";
 import { Route, Routes } from "react-router-dom";
 import Marker from "./pages/Index";
-import LoginPage from "./pages/login";
 import Navigation from "./pages/navigation";
 import PrivacyPolicy from "./pages/policy";
-import WithdrawPage from "./pages/withdraw";
-import ProtectedRoute from "./ProtectedRoute";
+import { isWebView } from "./util/webView";
+
+// 앱 웹뷰에는 필요 없는 코드라서 웹으로 접속했을 때만 불러온다.
+const WebApp = lazy(() => import("./webapp/WebApp"));
 
 export default function App() {
   return (
     <Routes>
-      <Route element={<ProtectedRoute />}>
-        <Route path="/" element={<Marker />} />
-        <Route path="/navigation" element={<Navigation />} />
-      </Route>
-
+      {isWebView() ? (
+        <>
+          <Route path="/" element={<Marker />} />
+          <Route path="/navigation" element={<Navigation />} />
+        </>
+      ) : (
+        <Route
+          path="*"
+          element={
+            <Suspense>
+              <WebApp />
+            </Suspense>
+          }
+        />
+      )}
       <Route path="/policy" element={<PrivacyPolicy />} />
-      <Route path="/login" element={<LoginPage />} />
-      <Route path="/withdraw" element={<WithdrawPage />} />
     </Routes>
   );
 }

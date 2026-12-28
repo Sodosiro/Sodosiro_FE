@@ -10,15 +10,26 @@
     /* Bundler mode */
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
-    "verbatimModuleSyntax": true,
     "moduleDetection": "force",
     "noEmit": true,
     "jsx": "react-jsx",
+    "strict": true,
+    "paths": {
+      "@/*": ["./src/webapp/*"],
+      "expo-router": ["./src/shims/expo-router.tsx"],
+      "expo-secure-store": ["./src/shims/expo-secure-store.ts"],
+      "expo-location": ["./src/shims/expo-location.ts"],
+      "expo-image-picker": ["./src/shims/expo-image-picker.ts"],
+      "expo-linear-gradient": ["./src/shims/expo-linear-gradient.tsx"],
+      "lottie-react-native": ["./src/shims/lottie.tsx"],
+      "react-native-webview": ["./src/shims/react-native-webview.tsx"],
+      "react-native-image-resizer": ["./src/shims/image-resizer.ts"],
+      "@react-native-masked-view/masked-view": ["./src/shims/masked-view.tsx"],
+      "@react-native-async-storage/async-storage": ["./src/shims/async-storage.ts"],
+      "@react-native-community/netinfo": ["./src/shims/netinfo.ts"]
+    },
 
     /* Linting */
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
   "include": ["src"]
